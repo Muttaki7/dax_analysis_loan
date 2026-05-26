@@ -1,0 +1,93 @@
+==========================================================================================
+LOAN DEFAULT ANALYSIS - DAX MEASURES REFERENCE
+==========================================================================================
+
+KEY METRICS SUMMARY
+------------------------------------------------------------------------------------------
+Total Loans: 148,670
+Defaulted Loans: 36,639 (24.64%)
+Active Loans: 112,031 (75.36%)
+Total Portfolio Value: $49.23 Billion
+Defaulted Portfolio Value: $11.70 Billion (23.76%)
+
+DAX CALCULATED MEASURES
+------------------------------------------------------------------------------------------
+
+VOLUME MEASURES:
+  Total Loans = COUNTA(Loans[ID])
+  Defaulted Loans = COUNTIF(Loans[Status], 1)
+  Active Loans = COUNTIF(Loans[Status], 0)
+  Default Rate = DIVIDE(COUNTIF(Loans[Status], 1), COUNTA(Loans[ID])) * 100
+
+PORTFOLIO METRICS:
+  Total Portfolio = SUM(Loans[loan_amount])
+  Avg Loan Amount = AVERAGE(Loans[loan_amount])
+  Defaulted Amount = SUMIF(Loans[Status], 1, Loans[loan_amount])
+  Default % of Portfolio = DIVIDE(SUMIF(Loans[Status], 1, Loans[loan_amount]), SUM(Loans[loan_amount])) * 100
+
+INTEREST METRICS:
+  Avg Interest Rate = AVERAGE(Loans[rate_of_interest])
+  Avg Rate (Defaulted) = AVERAGEIF(Loans[Status], 1, Loans[rate_of_interest])
+  Avg Rate (Active) = AVERAGEIF(Loans[Status], 0, Loans[rate_of_interest])
+
+CREDIT METRICS:
+  Avg Credit Score = AVERAGE(Loans[Credit_Score])
+  Avg Score (Defaulted) = AVERAGEIF(Loans[Status], 1, Loans[Credit_Score])
+  Avg Score (Active) = AVERAGEIF(Loans[Status], 0, Loans[Credit_Score])
+
+RISK METRICS:
+  Avg LTV = AVERAGE(Loans[LTV])
+  Avg DTIR = AVERAGE(Loans[dtir1])
+  High LTV Count = COUNTIF(Loans[LTV], ">80")
+  High DTIR Count = COUNTIF(Loans[dtir1], ">50")
+
+SEGMENTATION MEASURES:
+  Credit Tier = IF(Loans[Credit_Score]>=750,"Excellent",IF(Loans[Credit_Score]>=700,"Good",IF(Loans[Credit_Score]>=650,"Fair","Poor")))
+
+  Loan Size Category = IF(Loans[loan_amount]<100000,"Small",IF(Loans[loan_amount]<300000,"Medium",IF(Loans[loan_amount]<500000,"Large","Very Large")))
+
+  LTV Category = IF(Loans[LTV]<50,"Low Risk",IF(Loans[LTV]<80,"Medium Risk",IF(Loans[LTV]<100,"High Risk","Very High Risk")))
+
+  DTIR Category = IF(Loans[dtir1]<30,"Low",IF(Loans[dtir1]<43,"Acceptable",IF(Loans[dtir1]<50,"High","Very High")))
+
+  Risk Score = (Formula combines multiple factors - see enhanced CSV)
+
+  Default Risk Level = IF(RiskScore>70,"Very High",IF(RiskScore>60,"High",IF(RiskScore>40,"Medium","Low")))
+
+DEFAULT ANALYSIS BY SEGMENT:
+------------------------------------------------------------------------------------------
+Credit Score Excellent (750+): 24.95% default rate
+Credit Score Good (700-749): 24.06% default rate
+Credit Score Fair (650-699): 24.32% default rate
+Credit Score Poor (<650): 24.63% default rate
+
+Loan Type 1: 22.77% default rate
+Loan Type 2: 34.54% default rate (HIGH RISK)
+Loan Type 3: 25.06% default rate
+
+Region North: 22.51% default rate
+Region South: 26.63% default rate
+Region Central: 27.54% default rate (HIGH RISK)
+Region North-East: 30.45% default rate (VERY HIGH RISK)
+
+==========================================================================================
+POWER BI RECOMMENDATIONS
+==========================================================================================
+
+Key Visualizations:
+1. Default Rate by Credit Score Tier (Column Chart)
+2. Default Rate by Loan Type (Clustered Bar)
+3. Default Rate by Region (Map/Pie Chart)
+4. Loan Amount vs Default Status (Scatter Plot)
+5. LTV vs Default Rate (Line Chart)
+6. Interest Rate vs Default (Scatter)
+7. Portfolio Value by Risk Level (Donut)
+8. Default Risk Score Distribution (Histogram)
+
+Key Filters:
+- Credit Tier slicer
+- Loan Type slicer
+- Region slicer
+- Default Status toggle
+- Risk Level slicer
+
